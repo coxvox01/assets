@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>저축 시뮬레이터</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="kicker">가정 계산</p>
+        <h1>저축 시뮬레이터</h1>
+        <p class="lede">
+          매달 같은 금액을 넣고 자산이 매년 일정한 비율로 불어난다고 가정했을 때,
+          3년·5년·10년 뒤에 모이는 금액을 계산합니다.
+        </p>
+      </header>
+
+      <section class="panel" aria-label="시뮬레이션 조건">
+        <div class="fields">
+          <div class="field">
+            <label for="monthly">매달 저축액</label>
+            <div class="control">
+              <input
+                id="monthly"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="10000"
+                value="500000"
+                autocomplete="off"
+              />
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" data-target="monthly">
+              <button type="button" data-value="300000">30만</button>
+              <button type="button" data-value="500000">50만</button>
+              <button type="button" data-value="1000000">100만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rate">연 수익률</label>
+            <div class="control">
+              <input
+                id="rate"
+                type="number"
+                inputmode="decimal"
+                min="-99.9"
+                step="0.1"
+                value="5"
+                autocomplete="off"
+              />
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" data-target="rate">
+              <button type="button" data-value="3">3%</button>
+              <button type="button" data-value="5">5%</button>
+              <button type="button" data-value="7">7%</button>
+              <button type="button" data-value="10">10%</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="initial">현재 자산</label>
+            <div class="control">
+              <input
+                id="initial"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="100000"
+                value="0"
+                autocomplete="off"
+              />
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <p id="form-error" class="error" hidden></p>
+      </section>
+
+      <section class="results" id="results" aria-live="polite">
+        <article class="card" data-years="3">
+          <p class="card-kicker">3년 후</p>
+          <p class="card-total" data-field="balance">—</p>
+          <dl>
+            <div>
+              <dt>납입 원금</dt>
+              <dd data-field="contributed">—</dd>
+            </div>
+            <div>
+              <dt>투자 수익</dt>
+              <dd data-field="gain">—</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="card" data-years="5">
+          <p class="card-kicker">5년 후</p>
+          <p class="card-total" data-field="balance">—</p>
+          <dl>
+            <div>
+              <dt>납입 원금</dt>
+              <dd data-field="contributed">—</dd>
+            </div>
+            <div>
+              <dt>투자 수익</dt>
+              <dd data-field="gain">—</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="card card-emphasis" data-years="10">
+          <p class="card-kicker">10년 후</p>
+          <p class="card-total" data-field="balance">—</p>
+          <dl>
+            <div>
+              <dt>납입 원금</dt>
+              <dd data-field="contributed">—</dd>
+            </div>
+            <div>
+              <dt>투자 수익</dt>
+              <dd data-field="gain">—</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="panel chart-panel" aria-label="10년 자산 곡선">
+        <div class="chart-head">
+          <h2>10년 자산 곡선</h2>
+          <p>연말 잔액. 3년·5년·10년은 점으로 표시합니다.</p>
+        </div>
+        <div id="chart"></div>
+      </section>
+
+      <footer>
+        <p>
+          매월 말에 저축하고, 추가 납입이 없을 때 1년 뒤 잔액이 정확히 연 수익률만큼
+          불어나도록 월 복리로 계산합니다. 세금과 물가는 반영하지 않습니다.
+        </p>
+      </footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
